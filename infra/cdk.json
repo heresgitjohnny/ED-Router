@@ -1,0 +1,15 @@
+{
+  "app": "./node_modules/.bin/tsx bin/app.ts",
+  "watch": { "include": ["bin/**", "lib/**"] },
+  "context": {
+    "alertEmail": "john@johntechnologist.com",
+    "dailyMapsQuota": 500,
+    "monthlyBudgetUsd": 50,
+    "mapsKeyProviderName": "google-maps-platform-key",
+    "amplifyAppName": "ed-finder",
+    "appDomain": "edrouter.johntechnologist.com",
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  }
+}

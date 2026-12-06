@@ -1,0 +1,141 @@
+/*
+ * ED Finder styles. Single column that fits 320 CSS px (Requirement 1.3). Contrast meets WCAG 2.2 AA and touch
+ * targets are at least 48 x 48 px (Requirement 11.4). System fonts only: no external font requests.
+ * No inline styles anywhere, because the CSP allows only nonce'd styles.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --text: #1a1a1a;          /* 17.4:1 on white */
+  --muted: #444444;         /* 9.7:1 */
+  --emergency: #b00020;     /* white text 7.1:1 */
+  --primary: #0b57d0;       /* white text 6.6:1 */
+  --border: #8a8a8a;        /* 3.5:1, non-text */
+  --notice-bg: #fff4d6;
+  --focus: #1a1a1a;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+/* Emergency_Call_Button: fixed at the top, so it is visible without scrolling on every screen (10.1). */
+.emergency {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+}
+.emergency-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--emergency);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.emergency-primary .emergency-call { min-height: 64px; font-size: 1.375rem; }
+.emergency-note { margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--muted); text-align: center; }
+
+.main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0.5rem 0 0.75rem; }
+h1:focus { outline: none; }
+h2 { font-size: 1.1875rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.0625rem; margin: 0 0 0.25rem; }
+p { margin: 0 0 0.75rem; }
+
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Actions. At most 2 primary actions per screen besides the call button (11.1). */
+.primary, .secondary, .link-button, .choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.5rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary { background: var(--primary); color: #ffffff; border: 0; font-size: 1.125rem; }
+.secondary { background: #ffffff; color: var(--primary); border: 2px solid var(--primary); }
+.link-button { background: none; border: 0; color: var(--primary); text-decoration: underline; font-weight: 400; }
+.choice { background: #ffffff; color: var(--text); border: 1px solid var(--border); justify-content: flex-start; text-align: left; font-weight: 400; }
+
+/* Disclaimer: no smaller than body text (10.6). */
+.disclaimer { font-size: 1em; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+.progress { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0; }
+.spinner {
+  width: 28px; height: 28px; flex: none;
+  border: 4px solid #d0d0d0; border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+form label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input[type="text"] {
+  width: 100%; min-height: 48px; padding: 0.5rem 0.75rem;
+  font: inherit; color: var(--text);
+  border: 2px solid var(--border); border-radius: 8px;
+}
+.error { color: #a50e0e; font-weight: 600; margin-top: 0.5rem; }
+
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+.recommended { border-width: 2px; border-color: var(--text); }
+.address { color: var(--muted); margin-bottom: 0.5rem; }
+.figures { margin: 0; }
+.figures > div { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.figures dt { font-weight: 600; min-width: 3.5rem; }
+.figures dd { margin: 0; }
+.restricted dd { font-weight: 700; }
+.reason { font-size: 1.125rem; }
+.notice { background: var(--notice-bg); border-left: 4px solid #8a6d00; padding: 0.5rem 0.75rem; }
+.ask { margin-top: 1rem; }
+
+.eds, .choices, .plain { list-style: none; margin: 0; padding: 0; }
+.small { font-size: 0.9375rem; color: var(--muted); }
+.ref { font-family: ui-monospace, Menlo, monospace; font-size: 0.875rem; }
+
+/* Google content sits apart from government data (16.5). */
+.google-box { border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+.gov-box { border-left: 4px solid var(--text); padding-left: 0.75rem; margin: 0.75rem 0; }
+
+/* "Google Maps" attribution text (16.3): one line, weight 400, 14 px, #5E5E5E on white (6.5:1). */
+.gmp-attribution {
+  white-space: nowrap;
+  font-family: Roboto, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #5e5e5e;
+}
+
+.footer { max-width: 36rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+.footer a { display: inline-flex; align-items: center; min-height: 48px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

@@ -1,0 +1,331 @@
+<mxfile host="Kiro" agent="Kiro" version="24.0.0">
+  <diagram id="ed-finder-architecture" name="ED_Finder architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1980" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        
+        <mxCell id="title" value="&lt;b&gt;ED_Finder&lt;/b&gt; - solution architecture (Amplify Gen 3 + Amazon Bedrock AgentCore Gateway + Google Maps Platform) (updated 2026-12-06: fixed pipeline through AgentCore Gateway)" style="text;html=1;fontSize=20;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1500" height="40" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="grpDevice" value="User's phone (external)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#B85450;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="240" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="grpCloud" value="AWS Cloud - single account" style="points=[];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="60" width="1240" height="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="grpRegion" value="Region ap-southeast-2 (Sydney)" style="points=[];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="100" width="1200" height="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="grpAmplify" value="AWS Amplify Gen 3 app: ed-finder" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFF5E6;strokeColor=#D79B00;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="140" width="310" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="grpAgentCore" value="Amazon Bedrock AgentCore" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#F3EDF7;strokeColor=#9673A6;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="670" y="140" width="820" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="grpTargets" value="Gateway targets" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E8DDF0;strokeColor=#9673A6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="350" width="250" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="grpCompute" value="Serverless compute and data" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F0F7EE;strokeColor=#82B366;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="730" width="510" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="grpOps" value="Operations and governance (monitoring, audit, agent explainability)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF4FC;strokeColor=#6C8EBF;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1000" width="1160" height="335" as="geometry" />
+        </mxCell>
+        <mxCell id="grpExternal" value="External interfaces (public internet)" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#FDF3F2;strokeColor=#B85450;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="60" width="390" height="1320" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="browser" value="&lt;b&gt;Mobile browser&lt;/b&gt;&lt;br&gt;Web_Client (Next.js page)&lt;br&gt;Geolocation API&lt;br&gt;Emergency call button, disclaimer&lt;br&gt;Google Maps attribution display" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mapsapp" value="&lt;b&gt;[E2] Default maps app&lt;/b&gt;&lt;br&gt;Apple Maps link (iOS)&lt;br&gt;geo: intent / Google Maps (Android)&lt;br&gt;Google Maps web URL (other)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dialer" value="&lt;b&gt;[E2] Phone dialer&lt;/b&gt;&lt;br&gt;tel: link to 000 / country number / 112" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="edge" value="&lt;b&gt;Amplify edge&lt;/b&gt;&lt;br&gt;HTTPS, managed certificate&lt;br&gt;edrouter.johntechnologist.com (Route 53)&lt;br&gt;Managed firewall (AWS WAF rule groups)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="180" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="static" value="&lt;b&gt;Pages rendered per request&lt;/b&gt;&lt;br&gt;nonce CSP (proxy.ts), start page 180 KB compressed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="280" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;Server route POST /api/search&lt;/b&gt;&lt;br&gt;validate input, CORS (own origins only)&lt;br&gt;rate limit 10 per 10 min (CloudFront viewer address)&lt;br&gt;daily Maps quota, geocode typed places&lt;br&gt;fixed tool pipeline via the Gateway, rank in-process&lt;br&gt;template reason, decision record, route span" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="370" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="customint" value="&lt;b&gt;Amplify variables and secret&lt;/b&gt;&lt;br&gt;GATEWAY_URL, ALLOWED_ORIGINS, RATE_LIMIT_SALT (secret)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="510" width="270" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="approle" value="&lt;b&gt;IAM role: ed-finder-app-role-&amp;lt;env&amp;gt;&lt;/b&gt;&lt;br&gt;InvokeGateway on ed-finder-gateway only&lt;br&gt;counters, geocode, decisions, metrics, X-Ray" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="350" y="580" width="270" height="60" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="harness" value="&lt;b&gt;(1) AgentCore Harness: ed_finder_agent&lt;/b&gt;&lt;br&gt;deployed, NOT on the search path&lt;br&gt;agent loop took 17 s against a 5 s target;&lt;br&gt;replaced by the fixed pipeline on 2026-12-06" style="rounded=1;whiteSpace=wrap;html=1;;strokeWidth=2;fontSize=11;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="180" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="memory" value="AgentCore Memory: disabled&lt;br&gt;(part of the unused harness)" style="rounded=1;whiteSpace=wrap;html=1;;;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="330" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="obs" value="&lt;b&gt;(5) AgentCore Observability&lt;/b&gt;&lt;br&gt;Gateway, Policy and Identity spans&lt;br&gt;(Gateway trace delivery to X-Ray)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="690" y="400" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="execrole" value="IAM role: ed-finder-harness-role&lt;br&gt;(unused harness)" style="rounded=1;whiteSpace=wrap;html=1;;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="500" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="notused" value="&lt;b&gt;Not used:&lt;/b&gt; AgentCore Browser, Code Interpreter,&lt;br&gt;Memory, Evaluations, Registry, Payments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="600" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b&gt;(2) AgentCore Gateway: ed-finder-gateway&lt;/b&gt;&lt;br&gt;one MCP endpoint for all tools&lt;br&gt;inbound: IAM (app role)&lt;br&gt;outbound credentials from Identity&lt;br&gt;trace delivery to X-Ray" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="180" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="&lt;b&gt;(3) AgentCore Policy (Cedar)&lt;/b&gt;&lt;br&gt;engine attached to the Gateway, ENFORCE&lt;br&gt;permits 5 tools; others denied by default&lt;br&gt;search_places: no Pro details, pageSize 5 or less" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="180" width="225" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" value="&lt;b&gt;(4) AgentCore Identity&lt;/b&gt;&lt;br&gt;token vault&lt;br&gt;API key credential provider:&lt;br&gt;google-maps-platform-key&lt;br&gt;(stored in Secrets Manager by the service)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="350" width="225" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="&lt;b&gt;(2a) MCP server target&lt;/b&gt;&lt;br&gt;google-maps-mcp: search_places" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="995" y="385" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;(2b) OpenAPI target&lt;/b&gt;&lt;br&gt;routes-matrix: compute_route_matrix&lt;br&gt;DRIVE, TRAFFIC_AWARE, fixed field mask (schema enums)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="995" y="455" width="220" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="&lt;b&gt;(2c) Lambda target&lt;/b&gt;&lt;br&gt;service-area: find_service_area,&lt;br&gt;get_wait_times" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="995" y="535" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="&lt;b&gt;(2d) Lambda target&lt;/b&gt;&lt;br&gt;ranking: rank_candidates&lt;br&gt;deployed, not called" style="rounded=1;whiteSpace=wrap;html=1;;fontSize=10;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="995" y="610" width="220" height="55" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="model" value="&lt;b&gt;Amazon Bedrock&lt;/b&gt;&lt;br&gt;Claude Haiku via inference profile&lt;br&gt;only the unused harness can call it" style="rounded=1;whiteSpace=wrap;html=1;;fontSize=11;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="730" width="260" height="70" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="lwait" value="&lt;b&gt;Lambda: ed-wait-times&lt;/b&gt;&lt;br&gt;service-area lookup&lt;br&gt;fetch, parse, cache gov sources" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="770" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="lrank" value="&lt;b&gt;Lambda: ed-rank&lt;/b&gt;&lt;br&gt;deployed, not called&lt;br&gt;(same lib/rank.ts runs in /api/search)" style="rounded=1;whiteSpace=wrap;html=1;;fontSize=11;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="770" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb" value="&lt;b&gt;DynamoDB: ed-finder-state&lt;/b&gt;&lt;br&gt;rate-limit counters, daily quota,&lt;br&gt;Wait_Time_Cache (TTL)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="865" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;S3: ed-finder-config&lt;/b&gt;&lt;br&gt;Service_Area_Registry&lt;br&gt;(boundaries, sources, ED coordinates)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="865" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cw" value="&lt;b&gt;CloudWatch&lt;/b&gt;&lt;br&gt;logs, metrics (ED-Finder namespace)&lt;br&gt;alarms: quota 80%, source failures" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1050" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="&lt;b&gt;SNS: ed-finder-alerts&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1050" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="budgets" value="&lt;b&gt;AWS Budgets&lt;/b&gt;&lt;br&gt;forecast monthly cost alert" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="1050" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="trail" value="&lt;b&gt;CloudTrail&lt;/b&gt;&lt;br&gt;audit of AgentCore and IAM API calls&lt;br&gt;(Gateway, Policy config changes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1050" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="trace" value="&lt;b&gt;Tracing for explainability: one trace per search&lt;/b&gt;&lt;br&gt;trace id in W3C traceparent on every Gateway call; stored in the decision record&lt;br&gt;Spans: /api/search route span (X-Ray PutTraceSegments, one subsegment per tool call)&lt;br&gt;&amp;gt; Gateway InboundAuth, InvokeTool, TargetInvocation &amp;gt; Policy AuthorizeAction &amp;gt; Identity &amp;gt; Lambda&lt;br&gt;Stored in aws/spans via CloudWatch Transaction Search (stack ed-finder-tracing); query by traceId&lt;br&gt;KMS customer managed key, 30-day retention, auditor-only access" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1190" width="560" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="&lt;b&gt;Decision record&lt;/b&gt;&lt;br&gt;/ed-finder/decisions, written by /api/search&lt;br&gt;Search_Reference, traceId, mode, candidates, waits + timestamps, travel times, ranking, reason, Policy denials&lt;br&gt;no User_Location; 1-year retention" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="930" y="1190" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="auditor" value="&lt;b&gt;IAM role: ed-finder-auditor&lt;/b&gt;&lt;br&gt;read-only: traces, decision records&lt;br&gt;decrypt with the trace KMS key&lt;br&gt;assumed through IAM Identity Center with MFA&lt;br&gt;answers: what was recommended, from which data, and why" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1190" width="260" height="130" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="xgmcp" value="&lt;b&gt;[E4] Google Maps MCP server&lt;/b&gt;&lt;br&gt;Maps Experience agent tools&lt;br&gt;mapstools.googleapis.com&lt;br&gt;MCP over HTTPS, X-Goog-Api-Key&lt;br&gt;returns places[].attribution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="360" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="xroutes" value="&lt;b&gt;[E5] Google Routes API&lt;/b&gt;&lt;br&gt;routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix&lt;br&gt;HTTPS, X-Goog-Api-Key, X-Goog-FieldMask&lt;br&gt;1 origin x up to 10 destinations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="470" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="xgov" value="&lt;b&gt;[E3] Government ED wait-time sources&lt;/b&gt;&lt;br&gt;Australian state health department pages and APIs&lt;br&gt;HTTPS GET, descriptive User-Agent&lt;br&gt;at most once per Cache_TTL per source" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="760" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="xoperator" value="&lt;b&gt;[E6] Operator email&lt;/b&gt;&lt;br&gt;SNS email subscription&lt;br&gt;quota, failure and budget alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="1050" width="330" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xgcp" value="&lt;b&gt;Google Cloud project&lt;/b&gt;&lt;br&gt;Maps Platform key restricted to&lt;br&gt;mapstools + Routes APIs, quotas, billing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;dashed=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="590" width="330" height="65" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="legend" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#9673A6&quot;&gt;&lt;b&gt;Purple&lt;/b&gt;&lt;/font&gt;: AgentCore feature, numbered (1) to (5)&lt;br&gt;&lt;font color=&quot;#D79B00&quot;&gt;&lt;b&gt;Orange&lt;/b&gt;&lt;/font&gt;: Amplify Gen 3&lt;br&gt;&lt;font color=&quot;#82B366&quot;&gt;&lt;b&gt;Green&lt;/b&gt;&lt;/font&gt;: Bedrock, compute, data&lt;br&gt;&lt;font color=&quot;#6C8EBF&quot;&gt;&lt;b&gt;Blue&lt;/b&gt;&lt;/font&gt;: operations&lt;br&gt;&lt;font color=&quot;#B85450&quot;&gt;&lt;b&gt;Red, [E1] to [E6]&lt;/b&gt;&lt;/font&gt;: external interface&lt;br&gt;Grey dashed: not used, or deployed but not on the search path&lt;br&gt;Dashed arrow: telemetry or credentials&lt;br&gt;&lt;br&gt;&lt;b&gt;AgentCore features used&lt;/b&gt;&lt;br&gt;(1) Harness: deployed, not on the search path&lt;br&gt;(2) Gateway with MCP, OpenAPI, Lambda targets&lt;br&gt;(3) Policy&lt;br&gt;(4) Identity (API key provider)&lt;br&gt;(5) Observability: tracing for explainability&lt;br&gt;&lt;br&gt;&lt;b&gt;Request flow&lt;/b&gt;: 1 load page, 2 search,&lt;br&gt;3 tool calls through the Gateway, 4 ranking, 5 result, 6 directions" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="690" width="320" height="290" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="eUser" value="&lt;b&gt;[E1] HTTPS, public internet&lt;/b&gt;&lt;br&gt;1 GET page, 2 POST /api/search&lt;br&gt;5 recommendation + attribution" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="browser" target="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eMaps" value="[E2] 6 directions deep link" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FAFAFA;" edge="1" parent="1" source="browser" target="mapsapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eDial" value="[E2] tel: link" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FAFAFA;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="browser" target="dialer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="218" />
+              <mxPoint x="30" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="eEdgeStatic" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="edge" target="static">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eStaticApi" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="static" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eApiInt" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;dashed=1;" edge="1" parent="1" source="api" target="customint">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eIntRole" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;dashed=1;" edge="1" parent="1" source="customint" target="approle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="eInvoke" value="3 MCP tools/call (SigV4)&lt;br&gt;fixed order, traceparent" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeWidth=2;fontSize=10;labelBackgroundColor=#FFFFFF;;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.98;" edge="1" parent="1" source="api" target="gateway">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="965" y="488" /><mxPoint x="965" y="245" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="eApiDdb" value="counters" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="ddb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="460" />
+              <mxPoint x="660" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eModel" value="not used" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;strokeColor=#999999;fontColor=#666666;strokeWidth=1;" edge="1" parent="1" source="harness" target="model">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="675" y="278" />
+              <mxPoint x="675" y="765" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eTools" value="not used" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#999999;fontColor=#666666;strokeWidth=1;" edge="1" parent="1" source="harness" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ePolicy" value="authorize" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eIdentity" value="API key for E4, E5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="identity" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eTargets" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="gateway" target="grpTargets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="eGmcp" value="&lt;b&gt;[E4]&lt;/b&gt; MCP over HTTPS&lt;br&gt;global mode only" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1" target="xgmcp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="412" />
+              <mxPoint x="1240" y="480" />
+              <mxPoint x="1540" y="480" />
+              <mxPoint x="1540" y="408" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eRoutes" value="&lt;b&gt;[E5]&lt;/b&gt; one call per search" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2" target="xroutes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1245" y="488" />
+              <mxPoint x="1245" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eT3" value="Lambda invoke (Gateway role)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3" target="lwait">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="565" />
+              <mxPoint x="985" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eT4" value="not called" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;strokeColor=#999999;fontColor=#666666;strokeWidth=1;" edge="1" parent="1" source="t4" target="lrank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eWaitDdb" value="cache" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lwait" target="ddb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eWaitS3" value="registry" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="lwait" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eGov" value="&lt;b&gt;[E3]&lt;/b&gt; HTTPS GET on cache miss" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lwait" target="xgov">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1235" y="788" />
+              <mxPoint x="1235" y="750" />
+              <mxPoint x="1540" y="750" />
+              <mxPoint x="1540" y="808" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eGcp" value="key, quota, billing" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;dashed=1;strokeColor=#B85450;fontSize=9;fontColor=#B85450;labelBackgroundColor=#FDF3F2;" edge="1" parent="1" source="xroutes" target="xgcp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="eObsCw" value="spans (OTEL)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#9673A6;strokeWidth=2;fontSize=10;fontColor=#9673A6;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="obs" target="trace">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="667" y="456" />
+              <mxPoint x="667" y="990" />
+              <mxPoint x="630" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eTraceDecision" value="traceId" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;dashed=1;strokeColor=#6C8EBF;fontSize=9;labelBackgroundColor=#EEF4FC;" edge="1" parent="1" source="trace" target="decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eAuditor" value="investigate" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#6C8EBF;fontSize=9;labelBackgroundColor=#EEF4FC;" edge="1" parent="1" source="auditor" target="decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eLambdaCw" value="logs, source-failure metric" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6C8EBF;fontSize=10;fontColor=#6C8EBF;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="lwait" target="cw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="826" />
+              <mxPoint x="910" y="1150" />
+              <mxPoint x="480" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eCwSns" value="alarm" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#6C8EBF;fontSize=10;labelBackgroundColor=#EEF4FC;" edge="1" parent="1" source="cw" target="sns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eBudgetSns" value="alert" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#6C8EBF;fontSize=10;labelBackgroundColor=#EEF4FC;" edge="1" parent="1" source="budgets" target="sns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eSnsOp" value="&lt;b&gt;[E6]&lt;/b&gt; email" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="sns" target="xoperator">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="1170" />
+              <mxPoint x="1540" y="1170" />
+              <mxPoint x="1540" y="1150" />
+              <mxPoint x="1755" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="location" value="&lt;b&gt;Amazon Location Service&lt;/b&gt;&lt;br&gt;Places Geocode (v2), SingleUse&lt;br&gt;typed places only, query never logged" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="1"><mxGeometry x="690" y="915" width="260" height="60" as="geometry" /></mxCell><mxCell id="eLocation" value="geocode typed place" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitY=0.85;" edge="1" parent="1" source="api" target="location"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="668" y="472" /><mxPoint x="668" y="945" /></Array></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

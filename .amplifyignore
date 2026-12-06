@@ -1,0 +1,2 @@
+# Not needed to build the web app: the CDK backend is deployed separately with `cdk deploy`.
+infra/

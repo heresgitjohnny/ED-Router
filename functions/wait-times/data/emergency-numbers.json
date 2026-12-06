@@ -1,0 +1,13 @@
+{
+  "_comment": "Ambulance or general emergency number by ISO 3166-1 alpha-2 code. Countries not listed fall back to 112 with a note (Requirement 10.4). Review before adding Service_Areas outside Australia.",
+  "numbers": {
+    "AU": "000", "NZ": "111", "US": "911", "CA": "911", "MX": "911", "GB": "999", "IE": "112",
+    "AT": "112", "BE": "112", "BG": "112", "HR": "112", "CY": "112", "CZ": "112", "DK": "112", "EE": "112",
+    "FI": "112", "FR": "112", "DE": "112", "GR": "112", "HU": "112", "IT": "112", "LV": "112", "LT": "112",
+    "LU": "112", "MT": "112", "NL": "112", "PL": "112", "PT": "112", "RO": "112", "SK": "112", "SI": "112",
+    "ES": "112", "SE": "112", "NO": "113", "IS": "112", "CH": "144", "IN": "112", "JP": "119", "KR": "119",
+    "CN": "120", "HK": "999", "SG": "995", "MY": "999", "TH": "1669", "PH": "911", "ID": "118", "ZA": "10177",
+    "AE": "998", "SA": "997", "IL": "101", "BR": "192", "AR": "107", "CL": "131", "FJ": "911", "PG": "111"
+  },
+  "imperialUnitCountries": ["US", "GB", "LR", "MM"]
+}
