@@ -56,6 +56,8 @@ docs/                   architecture document and diagrams
 
 ## Running it yourself
 
+The full step-by-step guide, including prerequisites, configuration, testing, updating and teardown, is [docs/deployment-guide.md](docs/deployment-guide.md). The short version:
+
 You need Node.js 22.12 or later, an AWS account, the AWS CLI with Amplify Gen 3 commands (`aws amplifygen3`), and a Google Cloud project with the Routes API and Maps Experience agent tools enabled. Everything deploys to `ap-southeast-2`.
 
 ```bash
